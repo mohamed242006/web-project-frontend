@@ -1,13 +1,246 @@
+/* src/index.css - Global styles for an attractive, unforgettable UI */
+
+/* General resets and font */
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f3e5f5);
+  /* Soft cyan to lavender gradient for a lovely, dreamy feel */
+  color: #333;
+  line-height: 1.6;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Dashboard container for centering and padding */
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Logout button - Vibrant, eye-catching */
+.logout-btn {
+  background-color: #ff4081;
+  /* Pink accent for fun and memorability */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #f50057;
+  transform: scale(1.05);
+  /* Slight zoom for interactivity */
+}
+
+/* Form for listing items - Clean, modern card style */
+.item-form {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  /* Soft shadow for depth */
+  margin-bottom: 40px;
+}
+
+.item-form h2 {
+  text-align: center;
+  color: #007bff;
+  /* Primary blue for headings */
+  margin-bottom: 20px;
+}
+
+.item-form input {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.item-form input:focus {
+  border-color: #007bff;
+  /* Highlight on focus */
+  outline: none;
+}
+
+.item-form button {
+  background-color: #4caf50;
+  /* Green for "add/list" actions, symbolizing growth/success */
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.item-form button:hover {
+  background-color: #388e3c;
+  transform: translateY(-2px);
+  /* Lift effect for engagement */
+}
+
+/* Categories section - Interactive list */
+.category-section h2 {
+  color: #6f42c1;
+  /* Purple for creativity and categories */
+  margin-top: 40px;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+}
+
+.category-list li {
+  background-color: #f8f9fa;
+  /* Light gray for subtle contrast */
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.category-list li:hover {
+  background-color: #e3f2fd;
+  /* Light blue hover for interactivity */
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+.category-list li.selected {
+  background-color: #bbdefb;
+  /* Selected state with blue tint */
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* Show All button - Subtle but noticeable */
+.show-all-btn {
+  background-color: #ffc107;
+  /* Yellow for "reset/action" - warm and inviting */
+  color: #333;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background-color 0.3s;
+}
+
+.show-all-btn:hover {
+  background-color: #ffb300;
+}
+
+/* Listed Items section - Card grid for Amazon-like appeal */
+.items-section h2 {
+  color: #28a745;
+  /* Green for items/success */
+  margin-top: 40px;
+}
+
+.items-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* Responsive grid */
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.item-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item-card:hover {
+  transform: translateY(-5px);
+  /* Lift on hover for dynamic feel */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.item-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.item-card h3 {
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.item-card p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.item-card button {
+  background-color: #dc3545;
+  /* Red for delete - warning color */
+  color: white;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.item-card button:hover {
+  background-color: #c82333;
+}
+
+/* Orders section - Similar card style for consistency */
+.orders-section h2 {
+  color: #fd7e14;
+  /* Orange for orders - energetic */
+  margin-top: 40px;
+}
+
+.order-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.order-card button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  margin-right: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.order-card button:hover {
+  background-color: #0056b3;
+}
+
+/* No items/orders messages - Soft and encouraging */
+.no-items {
+  text-align: center;
+  color: #6c757d;
+  /* Gray for neutral info */
+  font-style: italic;
 }
